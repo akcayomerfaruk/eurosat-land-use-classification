@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eurosat-land-use-classification"
+version = "1.0.0"
+description = "Land use classification of Sentinel-2 images with a fine-tuned EfficientNet-B0"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Ömer Faruk Akçay" }]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0,<2.6", # TensorFlow 2.22 cannot be imported with NumPy 2.6
+    "pillow>=11",
+    "scikit-learn>=1.6",
+    "scipy>=1.14",
+    "tensorflow>=2.20",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab>=4.2", "pandas>=2.2", "seaborn>=0.13"]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+
+[project.scripts]
+eurosat-land-use = "eurosat_land_use.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RET", "PTH", "RUF"]

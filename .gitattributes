@@ -1,0 +1,6 @@
+# Keep text files as LF in the repository and on disk
+* text=auto eol=lf
+
+*.jpg binary
+*.keras binary
+*.png binary
